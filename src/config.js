@@ -51,7 +51,7 @@ export const config = {
   env,
   isProduction,
   port: Number(process.env.PORT || 3000),
-  host: process.env.HOST || '127.0.0.1',
+  host: process.env.HOST || '0.0.0.0',
   dbPath: process.env.SKILLSWAP_DB_PATH || path.join(ROOT_DIR, 'data', 'skillswap.db'),
   sessionSecret,
   sessionTtlSeconds: Number(process.env.SESSION_TTL_SECONDS || 60 * 60 * 24 * 7),
