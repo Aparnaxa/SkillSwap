@@ -1,8 +1,12 @@
 # SkillSwap
 
-A full-stack peer-to-peer **skill sharing, time-banking, and mutual mentorship** web application built with **Node.js**, **SQLite (`node:sqlite`)**, and a modular **Vanilla ES6 Single-Page Application (SPA)** with zero external npm dependencies.
+**A peer-to-peer skill sharing and mutual mentorship platform.**
 
----
+🌐 **Live Demo:** https://skillswap-xmy2.onrender.com
+
+📂 **Source Code:** https://github.com/Aparnaxa/SkillSwap
+
+> **Note:** SkillSwap is currently a functional prototype developed for academic and demonstration purposes. Some features are still under development. The free hosting instance may take approximately 50 seconds or longer to respond after inactivity.
 
 ## Project Overview
 
@@ -22,7 +26,7 @@ SkillSwap solves this with an **atomic SQLite credit escrow ledger**, **mutual s
 ## Key Features
 
 - **Skill Marketplace & Discovery**: Search by keyword, tags, or mentor name; filter by category, proficiency level (`Beginner`, `Intermediate`, `Advanced`), and session format (`Online`, `In-Person`, `Hybrid`); sort by rating, popularity, credit cost, or recency.
-- **Smart Mutual Matching**: Compares your offered skills and learning goals (`wanted_skills`) against the community to rank mentors and highlight 2-way **Mutual Matches**.
+-- **Rule-Based Mutual Matching:** Compares users' offered skills and learning goals using skill names, categories and matching scores to identify compatible mentors and highlight two-way mutual matches. This is currently a rule-based implementation, not a machine learning model.
 - **Atomic Credit Escrow & Ledger**:
   - Booking a paid session reserves credits in escrow (`escrow_hold`).
   - Declining or cancelling a pending/accepted session automatically refunds the requester (`refund`).
@@ -42,7 +46,7 @@ This repository intentionally uses Node.js standard library APIs with **zero thi
 - **Backend Runtime**: Node.js (`>=22.5.0`, tested on `v26.13.1`, ES Modules)
 - **HTTP Server & Routing**: `node:http` with custom REST router and static SPA server
 - **Database**: SQLite via built-in `node:sqlite` (`DatabaseSync`) with WAL mode, `PRAGMA foreign_keys = ON`, and `BEGIN IMMEDIATE` transactions
-- **Authentication & Cryptography**: `node:crypto` (`scryptSync` salted password hashing, `timingSafeEqual`, HMAC-SHA256 signed `HttpOnly` cookies / Bearer tokens)
+- - **Authentication & Cryptography:** Node.js `node:crypto` with salted scrypt password hashing, constant-time comparisons using `timingSafeEqual`, and HMAC-SHA256 signed session tokens delivered through HttpOnly cookies or Bearer-token authentication.
 - **Frontend**: HTML5, CSS3 (custom properties, responsive CSS Grid, light/dark themes), and modular Vanilla ES6 JavaScript (`public/js/`)
 - **Testing & CI**: Built-in `node:test` + `node:assert/strict` and GitHub Actions
 
@@ -94,7 +98,7 @@ Full ER diagram and column constraints are documented in [docs/DATABASE_DESIGN.m
 ### Clone & Setup
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/Aparnaxa/SkillSwap.git
 cd SkillSwap
 ```
 
@@ -159,9 +163,13 @@ node src/db/seed.js --reset
 
 ---
 
-## Demo Credentials (Development Only)
+## Demo Access
 
-All pre-seeded demo accounts are intended **for local development and evaluation only** and share the password **`password123`** (or can be selected with one click inside the **Sign In** modal):
+The application includes seeded demonstration accounts for local development and evaluation.
+
+For security reasons, shared demo credentials are not published in this repository. To explore the application, run it locally and use the available demonstration sign-in functionality.
+
+Demo accounts are intended for testing purposes only and should not be used for real personal information or transactions.
 
 | Member | Email | Location | Seeded Credits |
 | --- | --- | --- | --- |
@@ -213,14 +221,25 @@ UI screenshots can be stored in [screenshots/](screenshots/README.md). Capture s
 
 ---
 
+## Live Deployment
+
+SkillSwap is deployed as a Node.js web service on Render.
+
+- **Live Application:** https://skillswap-xmy2.onrender.com
+- **Source Repository:** https://github.com/Aparnaxa/SkillSwap
+- **Hosting Platform:** Render
+- **Runtime:** Node.js
+
+> **Deployment note:** SkillSwap is currently a functional prototype intended for academic demonstration and testing. The application uses SQLite with local application storage. Data may not persist across service restarts or redeployments on ephemeral hosting. Persistent storage and production-grade database hosting are planned improvements.
+
 ## Future Improvements
 
 See [ROADMAP.md](ROADMAP.md) for the breakdown between currently implemented features and planned enhancements (semantic matching, real-time SSE/WebSocket notifications, FTS5 search, user verification, Docker deployment, and accessibility improvements).
 
 ---
 
-## Security & License
+## Security, Contributions & License
 
-- Vulnerability reporting and implemented security controls: [SECURITY.md](SECURITY.md)
-- Contribution guidelines: [CONTRIBUTING.md](CONTRIBUTING.md)
-- License: [LICENSE](LICENSE) *(MIT placeholder — update `[Year] [Your Name]` before publishing)*
+- **Security:** To report vulnerabilities or review implemented security controls, see [SECURITY.md](SECURITY.md).
+- **Contributing:** For contribution guidelines, see [CONTRIBUTING.md](CONTRIBUTING.md).
+- **License:** This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
